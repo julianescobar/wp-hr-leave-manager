@@ -7,6 +7,8 @@
         <div class="notice notice-success"><p><?php echo esc_html__('Request approved.', 'wp-hr-leave-manager'); ?></p></div>
     <?php elseif (isset($_GET['rejected'])): ?>
         <div class="notice notice-warning"><p><?php echo esc_html__('Request rejected.', 'wp-hr-leave-manager'); ?></p></div>
+    <?php elseif (isset($_GET['error'])): ?>
+        <div class="notice notice-error"><p><?php echo esc_html(urldecode($_GET['error'])); ?></p></div>
     <?php endif; ?>
 
     <div class="postbox">

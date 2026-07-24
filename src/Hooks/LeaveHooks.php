@@ -86,7 +86,8 @@ class LeaveHooks
         $notes      = sanitize_textarea_field($_POST['notes'] ?? '');
 
         if (!$employeeId || !$leaveType || !$startDate || !$endDate) {
-            wp_die(esc_html__('Missing required fields.', 'wp-hr-leave-manager'));
+            wp_safe_redirect(admin_url('admin.php?page=hr-leave-manager&error=' . urlencode(__('Missing required fields.', 'wp-hr-leave-manager'))));
+            exit;
         }
 
         try {
@@ -99,7 +100,7 @@ class LeaveHooks
             );
             wp_safe_redirect(admin_url('admin.php?page=hr-leave-manager&created=1'));
         } catch (\Throwable $e) {
-            wp_die(esc_html($e->getMessage()));
+            wp_safe_redirect(admin_url('admin.php?page=hr-leave-manager&error=' . urlencode($e->getMessage())));
         }
 
         exit;
