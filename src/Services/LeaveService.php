@@ -15,6 +15,7 @@ use HR\LeaveManager\Exceptions\NoWorkingDaysException;
 use HR\LeaveManager\Exceptions\OverlapException;
 use HR\LeaveManager\Exceptions\PendingLimitException;
 use HR\LeaveManager\Exceptions\RequestNotFoundException;
+use HR\LeaveManager\Models\Employee;
 use HR\LeaveManager\Models\LeaveRequest;
 use HR\LeaveManager\Models\LeaveStatus;
 use HR\LeaveManager\Models\LeaveType;
